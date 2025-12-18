@@ -1,0 +1,67 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editing the listings</title>
+</head> -->
+<%-layout("/layouts/boilerplate")%>
+<body>
+    <div class="row mt-3">
+    <div class="col-8 offset-2">
+    <h3>Edit this Listings</h3>
+    <form method="post" action="/listings/<%=listing._id%>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="title" class="form-control"><b>Title</b></label>
+            <input name="listing[title]" placeholder="enter the title" value="<%=listing.title%>" type="text" class="form-control" required>
+            <div class="valid-feedback">Title Looks Good</div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="description" class="form-control"><b>Description</b></label>
+            <textarea name="listing[description]" placeholder="enter the description" type="text" class="form-control" required><%=listing.description%></textarea>
+            <div class="invalid-feedback">Please enter a short Description</div>
+        </div>
+        
+        <!-- <div class="mb-3">
+            <label for="image-filename" class="form-control"><b>Image(Filename)</b></label>
+            <input name="listing[image][filename]" placeholder="enter the imagefilename" value="<%=listing.image.filename%>" type="text" class="form-control" required>
+            <div class="invalid-feedback">Please enter Image Filename</div>
+        </div> -->
+        
+        <div class="mb-3">
+            Original Listing Image <br>
+            <img src="<%=originalImageUrl%>">
+        </div>
+
+        <div class="mb-3">
+            <label for="image-url" class="form-control"><b>Image(URL)</b></label>
+            <input name="listing[image][url]" placeholder="enter the url" type="file" class="form-control">
+            <div class="invalid-feedback">Upload new Image</div>
+        </div>
+
+        <div class="row">
+            <div class="mb-3 col-md-4">
+                <label for="price" class="form-control"><b>Price</b></label>
+                <input name="listing[price]" placeholder="enter the price" value="<%=listing.price%>" type="number"class="form-control" required>
+                <div class="invalid-feedback">give a valid price input</div>
+            </div>
+            <div class="mb-3 col-md-8">
+                <label for="country" class="form-control"><b>Country</b></label>
+                <input name="listing[country]" placeholder="enter the country" value="<%=listing.country%>" type="text" class="form-control" required>
+                <div class="invalid-feedback">Country name should be valid</div>
+            </div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="location" class="form-control"><b>Location</b></label>
+            <input name="listing[location]" placeholder="enter the location" value="<%=listing.location%>" type="text" class="form-control" required>
+            <div class="invalid-feedback">Location name should be valid</div>
+        </div>
+
+        <button class="btn btn-dark edit-btn mt-3">Edit</button>
+        <br><br>
+    </form>
+    </div>
+    </div>
+</body>

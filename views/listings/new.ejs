@@ -1,0 +1,77 @@
+<%- layout("/layouts/boilerplate.ejs")%>
+
+    <div class="row">
+        <div class="col-8 offset-2">
+    <h3>Create a New Listings</h3><br>
+    <form method="post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label for="title" class="form-control"><b>Title</b></label>
+            <input name="listing[title]" placeholder="Add a catchy title" type="text" class="form-control" required>
+            <div class="valid-feedback">Title Looks Good</div>
+        </div>
+        
+        <div class="mb-3">
+            <label for="description" class="form-control"><b>Description</b></label>
+            <textarea name="listing[description]" placeholder="enter the description"type="text" class="form-control" required></textarea>
+            <div class="invalid-feedback">Please enter a short Description...</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="category" class="form-control"><b>category</b></label>
+            <select name="listing[category]" required>
+                <option value="">Select Category</option>
+                <option value="Trending">Trending</option>
+                <option value="Rooms">Rooms</option>
+                <option value="Iconic Cities">Iconic Cities</option>
+                <option value="Mountains">Mountains</option>
+                <option value="Castle">Castle</option>
+                <option value="Amazing Pools">Amazing Pools</option>
+                <option value="Camping">Camping</option>
+                <option value="Farms">Farms</option>
+                <option value="Arctic">Arctic</option>
+                <option value="Farms">Domes</option>
+                <option value="Arctic">Boats</option>
+            </select>
+        </div>
+        
+        <!-- <div class="mb-3">
+            <label for="image-filename" class="form-control"><b>Image(Title)</b></label>
+            <input name="listing[image][filename]" placeholder="enter the image-title" type="text" class="form-control">
+        </div> -->
+        
+        <!-- <div class="mb-3">
+            <label for="image-url" class="form-control"><b>Image(url)</b></label>
+            <input name="listing[image][url]" placeholder="URL" type="text" class="form-control">
+        </div> -->
+
+        <div class="mb-3">
+            <label for="image-url" class="form-control"><b>Upload Listing Image</b></label>
+            <input name="listing[image][url]" type="file" class="form-control">
+        </div>
+        
+        <div class="row">
+            <div class="mb-3 col-md-4">
+                <label for="price" class="form-control"><b>Price</b></label>
+                <input name="listing[price]" placeholder="12345"  class="form-control" required>
+                <div class="invalid-feedback">give a valid price input</div>
+            </div>
+
+            <div class="mb-3 col-md-8">
+            <label for="country" class="form-control"><b>Country</b></label>
+            <input name="listing[country]" placeholder="India" type="text" class="form-control" required>
+            <div class="invalid-feedback">Country name should be valid</div>
+        </div>
+
+        </div>
+        <div class="mb-3">
+            <label for="location" class="form-control"><b>Location</b></label>
+            <input name="listing[location]" placeholder="Bangalore, Hyderabad, Chennai...." type="text" class="form-control" required>
+            <div class="invalid-feedback">Location name should be valid</div>
+        </div>
+        
+        <button class="btn btn-dark add-btn">Add</button>
+        <br><br>
+    </form>
+    </div>
+</div>
+
