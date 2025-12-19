@@ -195,3 +195,11 @@
   -webkit-transition: background-position .7s;
   transition: background-position .7s;
 }
+
+@media (max-width: 480px) {
+  .starability-result {
+  transform: scale(0.4);
+  transform-origin: left center;
+}
+
+}

@@ -5,7 +5,10 @@ body{
     min-height: 100vh;
 }
 .container{
-    flex:1;
+    /* flex:1; */
+    max-width: 1200px;
+    width: 100%;
+    padding: 1rem;
 }
 
 .navbar{
@@ -49,6 +52,12 @@ body{
     justify-content: center;
 }
 
+.f-info-socials {
+  display: flex;
+  justify-content: center;
+  /* gap: 1rem; */
+}
+
 .f-info-socials i{
     margin-right: 1rem;
 }
@@ -56,6 +65,10 @@ body{
 .listing-card{
     border:none !important;
     margin-bottom: 2rem;
+}
+
+.card {
+  overflow: hidden;
 }
 
 .card-img-top{
@@ -99,6 +112,15 @@ body{
     height: 30vh;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+button, a {
+  min-height: 44px;
+}
+
 .btns{
     display: flex;
 }
@@ -108,8 +130,42 @@ body{
     padding-right: 0;
 }
 
+input, textarea {
+  width: 100%;
+}
+
 /*Map-using MapTiler*/
 #map { 
     height:400px;
     width:80vh; 
+}
+
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+  }
+
+  .mobile-nav {
+    position: fixed;
+    top: 56px; /* Bootstrap navbar height */
+    left: 0;
+    width: 100%;
+
+    background: white;
+    padding: 1rem;
+
+    overflow-y: auto;
+    z-index: 1050; /* above content */
+  }
+
+  .listing-card {
+    width: 100%;
+  }
+
+
+  #map {
+    height: 250px;
+    max-width: 100%;
+  }
 }

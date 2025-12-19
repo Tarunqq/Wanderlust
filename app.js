@@ -25,6 +25,7 @@ const User=require("./models/user.js");
 const listingsRouter=require("./routes/listings.js");
 const reviewsRouter=require("./routes/review.js");
 const userRouter=require("./routes/user.js");
+const pagesRouter=require("./routes/pages.js")
 
 app.set("view engine","ejs");
 app.set("views",path.join(__dirname,"views"));
@@ -97,19 +98,24 @@ app.use((req,res,next)=>{
 //     res.send("Successful testing")
 // }
 
-app.get("/demouser",async(req,res)=>{
-    let fakeuser=new User({
-        email:"abc123@gmail.com",
-        username:"delta-apnacollege"
-    })
+// app.get("/demouser",async(req,res)=>{
+//     let fakeuser=new User({
+//         email:"abc123@gmail.com",
+//         username:"delta-apnacollege"
+//     })
     
-    let registeredUser=await User.register(fakeuser,"helloworld");
-    res.send(registeredUser);
-})
+//     let registeredUser=await User.register(fakeuser,"helloworld");
+//     res.send(registeredUser);
+// })
+
+app.get("/", (req, res) => {
+  res.redirect("/listings");
+});
 
 app.use("/listings",listingsRouter)
 app.use("/listings/:id/review",reviewsRouter)
 app.use("/",userRouter);
+app.use("/",pagesRouter)
 
 // app.use((req, res, next) => {
 //   console.log("UNMATCHED REQUEST:", req.method, req.originalUrl);
