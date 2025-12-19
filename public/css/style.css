@@ -106,6 +106,8 @@ body{
 .edit-btn{
     background-color:#fe424d !important;
     border: none !important;
+    padding: 0.5rem 1rem !important;
+    width: auto !important;
 }
 
 .show-img{
@@ -124,6 +126,15 @@ button, a {
 .btns{
     display: flex;
 }
+
+
+.alert-dismissible .btn-close {
+    padding: 0.75rem 1.25rem; 
+    top: 0;
+    bottom: 0;
+    margin: auto 0;
+}
+
 
 .show-card{
     padding-left: 0;
@@ -148,7 +159,7 @@ input, textarea {
 
   .mobile-nav {
     position: fixed;
-    top: 56px; /* Bootstrap navbar height */
+    top: 56px; 
     left: 0;
     width: 100%;
 
@@ -156,7 +167,7 @@ input, textarea {
     padding: 1rem;
 
     overflow-y: auto;
-    z-index: 1050; /* above content */
+    z-index: 1050; 
   }
 
   .listing-card {
